@@ -17,7 +17,7 @@ if (!$hasil) {
 </head>
 <body>
     <h1>Data Anggota</h1>
-
+    <a href="form_anggota.php">Tambah Anggota</a>
     <table border="1">
         <thead>
             <tr>
@@ -28,6 +28,9 @@ if (!$hasil) {
                 <th>No HP</th>
                 <th>Jenis Anggota</th>
                 <th>Alamat</th>
+                <th>Edit</th>
+                <th>Aksi</th>
+                
             </tr>
         </thead>
         <tbody>
@@ -42,6 +45,18 @@ if (!$hasil) {
                         <td><?= htmlspecialchars($row['no_hp'] ?? ''); ?></td>
                         <td><?= htmlspecialchars($row['jenis_anggota'] ?? ''); ?></td>
                         <td><?= htmlspecialchars($row['alamat'] ?? ''); ?></td>
+                        <td>
+                             <a href="edit_anggota.php?id=<?= $row['id']; ?>">
+                                Edit
+                            </a>
+                        </td>
+                        <td>
+                            <form action="hapus_anggota.php" method="POST" style="display:inline;"
+                            onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                            <input type="hidden" name="id" value="<?= $row['id'];?>">
+                            <button type="submit">Hapus</button>
+                            </form>
+                        </td>
                     </tr>
                 <?php endwhile; ?>
             <?php else: ?>
